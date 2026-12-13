@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عيني على المرسى الكبير | منصة البلاغات المحلية</title>
+    <title>عيني على المرسى الكبير | منصة البلاغات والخدمات</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -30,14 +30,14 @@
         body {
             background-color: var(--bg);
             color: var(--text);
-            padding-bottom: 80px;
+            padding-bottom: 85px;
         }
 
         /* Header */
         header {
             background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
             color: white;
-            padding: 20px 15px;
+            padding: 20px 15px 35px;
             text-align: center;
             border-bottom-left-radius: 25px;
             border-bottom-right-radius: 25px;
@@ -66,7 +66,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-top: -25px;
+            margin-top: -32px;
             margin-bottom: 20px;
         }
 
@@ -108,7 +108,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Form Styling */
+        /* Cards */
         .card {
             background: var(--card);
             padding: 20px;
@@ -118,7 +118,7 @@
         }
 
         .card h2 {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             margin-bottom: 15px;
             color: var(--secondary);
             display: flex;
@@ -126,6 +126,7 @@
             gap: 8px;
         }
 
+        /* Form Styling */
         .form-group {
             margin-bottom: 15px;
         }
@@ -192,6 +193,98 @@
 
         .btn-submit:hover {
             background: var(--primary-dark);
+        }
+
+        /* Services Widgets (Weather, Prayer, Currency) */
+        .weather-box {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: white;
+            padding: 20px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25);
+        }
+
+        .weather-temp {
+            font-size: 2.3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .weather-details {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            margin-top: 5px;
+        }
+
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .prayer-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 4px;
+            border-radius: 12px;
+        }
+
+        .prayer-item .p-name {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .prayer-item .p-time {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .currency-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .currency-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .currency-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .rate-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            margin-top: 4px;
+        }
+
+        .rate-parallel {
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .rate-official {
+            color: var(--muted);
+            font-weight: 600;
         }
 
         /* Reports List */
@@ -267,13 +360,13 @@
             flex-direction: column;
             align-items: center;
             gap: 4px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
         }
 
         .nav-item i {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
         }
 
         .nav-item.active {
@@ -303,7 +396,7 @@
 
 <header>
     <h1><i class="fa-solid fa-eye"></i> عيني على المرسى الكبير</h1>
-    <p>منصة تشاركية لرصد النقائص وتحسين الإطار المعيشي ببلدية المرسى الكبير</p>
+    <p>منصة تشاركية لرصد النقائص وخدمات السكان اليومية</p>
 </header>
 
 <div class="container">
@@ -332,12 +425,13 @@
                     <label>الحي / المنطقة في المرسى الكبير</label>
                     <select id="neighborhood" required>
                         <option value="">-- اختر الحي --</option>
+                        <option value="حي حنصالي لحسن">حي حنصالي لحسن</option>
                         <option value="وسط المدينة (Centre-ville)">وسط المدينة (Centre-ville)</option>
                         <option value="سان أندري (Saint-André)">سان أندري (Saint-André)</option>
                         <option value="روزفيل (Roseville)">روزفيل (Roseville)</option>
                         <option value="روزماري (Rosemarie)">روزماري (Rosemarie)</option>
                         <option value="المنظر الجميل (Bellevue)">المنظر الجميل (Bellevue)</option>
-                        <option value="طريق المرسى / الكورنيش">طريق المرسى / الكورنيش</option>
+                        <option value="طريق المرسى">طريق المرسى</option>
                         <option value="حي آخر">حي آخر بالبلدية</option>
                     </select>
                 </div>
@@ -349,15 +443,15 @@
                         <option value="النظافة ورفع النفايات">🗑️ النظافة ورفع النفايات</option>
                         <option value="الإنارة العمومية">💡 الإنارة العمومية</option>
                         <option value="الطرقات والأرصفة">🛣️ الطرقات والأرصفة</option>
+                        <option value="النقل والمواصلات">🚌 النقل والمواصلات</option>
                         <option value="تسرب المياه أو الصرف الصحي">💧 تسرب المياه أو الصرف الصحي</option>
-                        <option value="نظافة الشواطئ والميناء">⚓ نظافة الشواطئ والميناء</option>
                         <option value="أخرى">📌 أخرى</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label>وصف المشكلة بدقة</label>
-                    <textarea id="description" rows="3" placeholder="اشرح المشكلة ومكانها التقريبي (مثلاً: عمود إنارة معطل مقابل المدرسة...)" required></textarea>
+                    <textarea id="description" rows="3" placeholder="اشرح المشكلة ومكانها التقريبي (مثلاً: نقص حافلات النقل، عمود إنارة معطل بحي حنصالي لحسن...)" required></textarea>
                 </div>
 
                 <div class="form-group">
@@ -382,12 +476,91 @@
         <div class="card" style="padding: 12px 15px;">
             <h2 style="margin-bottom: 0;"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> سجل البلاغات الميدانية</h2>
         </div>
-        <div id="reports-container">
-            <!-- البلاغات ستُعرض هنا عبر JavaScript -->
+        <div id="reports-container"></div>
+    </div>
+
+    <!-- التبويب 3: خدمات اليوم (الطقس + الأذان + العملات) -->
+    <div id="tab-services" class="tab-content">
+        <!-- بطاقة الطقس -->
+        <div class="weather-box">
+            <div>
+                <div style="font-size: 0.9rem; font-weight: 700; opacity: 0.9;"><i class="fa-solid fa-location-dot"></i> طقس المرسى الكبير الآن</div>
+                <div class="weather-temp" id="weather-temp">13°C</div>
+                <div class="weather-details" id="weather-desc">صافٍ مع سحب متفرقة • الرياح: 5 كم/س</div>
+            </div>
+            <div style="font-size: 3rem; opacity: 0.9;">
+                <i id="weather-icon" class="fa-solid fa-cloud-sun"></i>
+            </div>
+        </div>
+
+        <!-- بطاقة أوقات الأذان -->
+        <div class="card">
+            <h2><i class="fa-solid fa-mosque" style="color: var(--primary);"></i> مواقيت الأذان اليوم (المرسى الكبير)</h2>
+            <div class="prayer-grid">
+                <div class="prayer-item">
+                    <div class="p-name">الفجر</div>
+                    <div class="p-time" id="fajr-time">06:31</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="p-name">الظهر</div>
+                    <div class="p-time" id="dhuhr-time">12:57</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="p-name">العصر</div>
+                    <div class="p-time" id="asr-time">15:32</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="p-name">المغرب</div>
+                    <div class="p-time" id="maghrib-time">17:50</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="p-name">العشاء</div>
+                    <div class="p-time" id="isha-time">19:17</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة أسعار العملات -->
+        <div class="card">
+            <h2><i class="fa-solid fa-coins" style="color: var(--warning);"></i> أسعار الصرف اليوم (الدينار الجزائري)</h2>
+            <div class="currency-grid">
+                <div class="currency-card">
+                    <div class="currency-header">
+                        <span>1 أورو (EUR)</span>
+                        <span>🇪🇺</span>
+                    </div>
+                    <div class="rate-row">
+                        <span>السوق الموازية:</span>
+                        <span class="rate-parallel">277 دج</span>
+                    </div>
+                    <div class="rate-row">
+                        <span>السعر الرسمي:</span>
+                        <span class="rate-official">150.2 دج</span>
+                    </div>
+                </div>
+
+                <div class="currency-card">
+                    <div class="currency-header">
+                        <span>1 دولار (USD)</span>
+                        <span>🇺🇸</span>
+                    </div>
+                    <div class="rate-row">
+                        <span>السوق الموازية:</span>
+                        <span class="rate-parallel">250 دج</span>
+                    </div>
+                    <div class="rate-row">
+                        <span>السعر الرسمي:</span>
+                        <span class="rate-official">138.7 دج</span>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size: 0.72rem; color: var(--muted); margin-top: 10px; text-align: center;">
+                * الأسعار استرشادية وتخضع لتغيرات السوق اليومية.
+            </p>
         </div>
     </div>
 
-    <!-- التبويب 3: حول المبادرة -->
+    <!-- التبويب 4: حول المبادرة -->
     <div id="tab-about" class="tab-content">
         <div class="card">
             <h2><i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> حول التطبيق</h2>
@@ -410,7 +583,11 @@
     </button>
     <button class="nav-item" onclick="switchTab('list', this)">
         <i class="fa-solid fa-clipboard-list"></i>
-        <span>متابعة البلاغات</span>
+        <span>البلاغات</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('services', this)">
+        <i class="fa-solid fa-cloud-sun"></i>
+        <span>خدمات اليوم</span>
     </button>
     <button class="nav-item" onclick="switchTab('about', this)">
         <i class="fa-solid fa-info-circle"></i>
@@ -419,13 +596,13 @@
 </nav>
 
 <script>
-    // بيانات تجريبية أولية (سنربطها بـ Google Sheets في الخطوة القادمة)
+    // بيانات تجريبية أولية
     let reports = [
         {
             id: 1,
-            neighborhood: "سان أندري (Saint-André)",
+            neighborhood: "حي حنصالي لحسن",
             category: "الإنارة العمومية",
-            description: "انقطاع الإنارة العمومية في الشارع الرئيسي المؤدي نحو الشاطئ منذ 3 أيام.",
+            description: "انقطاع الإنارة العمومية في بعض نقاط الحي منذ عدة أيام.",
             date: "2026-12-12",
             status: "pending"
         },
@@ -448,6 +625,40 @@
         btn.classList.add('active');
 
         if(tabName === 'list') renderReports();
+    }
+
+    // جلب الطقس المباشر للمرسى الكبير (Open-Meteo API)
+    async function fetchLiveWeather() {
+        try {
+            const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.7278&longitude=-0.7081&current_weather=true');
+            const data = await res.json();
+            if (data.current_weather) {
+                const temp = Math.round(data.current_weather.temperature);
+                const wind = Math.round(data.current_weather.windspeed);
+                document.getElementById('weather-temp').innerText = `${temp}°C`;
+                document.getElementById('weather-desc').innerText = `تحديث مباشر • سرعة الرياح: ${wind} كم/س`;
+            }
+        } catch (e) {
+            console.log("تم استخدام بيانات الطقس الافتراضية");
+        }
+    }
+
+    // جلب أوقات الصلاة اليومية تلقائياً (Aladhan API)
+    async function fetchPrayerTimes() {
+        try {
+            const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Oran&country=Algeria&method=19');
+            const data = await res.json();
+            if (data.data && data.data.timings) {
+                const t = data.data.timings;
+                document.getElementById('fajr-time').innerText = t.Fajr;
+                document.getElementById('dhuhr-time').innerText = t.Dhuhr;
+                document.getElementById('asr-time').innerText = t.Asr;
+                document.getElementById('maghrib-time').innerText = t.Maghrib;
+                document.getElementById('isha-time').innerText = t.Isha;
+            }
+        } catch (e) {
+            console.log("تم استخدام مواقيت الصلاة الافتراضية");
+        }
     }
 
     // جلب إحداثيات GPS
@@ -517,7 +728,6 @@
         this.reset();
         showToast("تم تسجيل بلاغك بنجاح! شكراً لمساهمتك.");
         
-        // الانتقال تلقائياً لقائمة البلاغات
         setTimeout(() => {
             document.querySelectorAll('.nav-item')[1].click();
         }, 1200);
@@ -538,8 +748,10 @@
         setTimeout(() => { toast.style.display = 'none'; }, 3000);
     }
 
-    // تحميل أولي
+    // تشغيل الوظائف عند فتح التطبيق
     renderReports();
+    fetchLiveWeather();
+    fetchPrayerTimes();
 </script>
 
 </body>
